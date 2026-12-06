@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" shape-rendering="geometricPrecision">
+  <!-- Brutalist orange offset shadow matching portfolio cards -->
+  <rect x="7" y="7" width="53" height="53" rx="13" fill="#ff5b22" stroke="#111111" stroke-width="2.5" />
+  <!-- Primary ink badge -->
+  <rect x="3" y="3" width="53" height="53" rx="13" fill="#111111" stroke="#111111" stroke-width="2.5" />
+  <!-- Geometric "A" monogram -->
+  <path
+    fill="#efe9dc"
+    fill-rule="evenodd"
+    d="M15.8 19.5h5.2L27.6 42h-5l-1.3-4.8h-5.8L14.2 42h-5l6.6-22.5Zm2.6 6.2-2 7.5h4l-2-7.5Z"
+  />
+  <!-- Geometric "S" monogram -->
+  <path
+    fill="none"
+    stroke="#efe9dc"
+    stroke-width="4.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    d="M42.8 24.1c-1.2-1.8-3.3-2.6-5.7-2.6-3.4 0-5.8 1.8-5.8 4.5 0 2.9 2.5 3.9 6.1 4.8 3.6.9 6.2 2 6.2 5.2 0 3.2-2.8 5.2-6.6 5.2-2.9 0-5.2-.9-6.6-2.7"
+  />
+  <!-- Lime 4-point star accent matching "AS✦" -->
+  <path
+    fill="#ccff3b"
+    d="M46.5 7.5Q47.3 13 52.8 13.8Q47.3 14.6 46.5 20.1Q45.7 14.6 40.2 13.8Q45.7 13 46.5 7.5Z"
+  />
+</svg>
