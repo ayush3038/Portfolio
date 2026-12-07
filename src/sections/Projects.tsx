@@ -26,7 +26,9 @@ export function Projects() {
           variant="b"
           category="Full-stack application"
           title="RMOS"
-          description="A full-stack application built with Java and Spring Boot on the backend and React with Vite on the frontend. It’s where I’m practising building both halves of an application and connecting them."
+          description="RMOS (Railway Maintenance & Operations System) is an intelligent platform designed to streamline railway infrastructure maintenance, operational planning, and coordination. It aims to centralize operational data, simplify maintenance workflows, and improve visibility across railway assets and activities.
+
+The platform incorporates safety validation, maintenance prioritization, scheduling conflict detection, and data-driven insights to support better operational decision-making. Its goal is to make railway maintenance more efficient, structured, and reliable through a modern digital approach."
           stack={['Java', 'Spring Boot', 'React', 'Vite']}
           url="https://rmos.teamparadox.workers.dev"
           ctaLabel="Visit rmos.teamparadox.workers.dev ↗"
