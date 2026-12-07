@@ -24,9 +24,9 @@ export function Leadership() {
             <span className="mono">Organising team</span>
             <h3>QUASAR 5.0</h3>
             <p>
-              <b>Problem Statement Co-head, PS02.</b> QUASAR 5.0 is an
+              <b>Problem Statement Co-head, PS04.</b> QUASAR 5.0 is an
               international 36-hour hackathon held at VPPCOE. I help organise and
-              coordinate the PS02 problem statement and its activities.
+              coordinate the PS04 problem statement and its activities.
             </p>
           </div>
         </div>
