@@ -24,7 +24,7 @@ export function Projects() {
         <ProjectCard
           id="rmos"
           variant="b"
-          category="Full-stack application"
+          category="RAILWAY OPERATIONS PLATFORM"
           title="RMOS"
           description="RMOS (Railway Maintenance & Operations System) is an intelligent platform designed to streamline railway infrastructure maintenance, operational planning, and coordination. It aims to centralize operational data, simplify maintenance workflows, and improve visibility across railway assets and activities.
 
