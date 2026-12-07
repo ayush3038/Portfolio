@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { CustomCursor } from './components/CustomCursor';
 import { Footer } from './components/Footer';
 import { Marquee } from './components/Marquee';
 import { Navbar } from './components/Navbar';
@@ -54,6 +55,7 @@ export function App() {
 
   return (
     <>
+      <CustomCursor motionRef={motionRef} />
       <canvas id="gl" ref={canvasRef} aria-hidden="true" />
       <Navbar activeSectionIndex={activeSectionIndex} />
       <main>

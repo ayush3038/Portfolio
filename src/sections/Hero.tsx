@@ -41,6 +41,7 @@ export function Hero() {
             <a
               className="b p"
               href="#projects"
+              data-cursor="WORK ↓"
               data-analytics-id="hero-explore-projects"
               data-ph-capture-attribute-analytics-id="hero-explore-projects"
               data-ph-capture-attribute-section="hero"
@@ -51,6 +52,7 @@ export function Hero() {
             <a
               className="b"
               href="#contact"
+              data-cursor="SAY HI"
               data-analytics-id="hero-contact-me"
               data-ph-capture-attribute-analytics-id="hero-contact-me"
               data-ph-capture-attribute-section="hero"
@@ -61,7 +63,7 @@ export function Hero() {
           </div>
         </div>
         <div className="pw" data-s=".06">
-          <div className="ph" id="ph">
+          <div className="ph" id="ph" data-cursor="AYUSH ✦">
             <img
               src="/assets/portrait.webp"
               alt="Portrait of Ayush Anil Singh"

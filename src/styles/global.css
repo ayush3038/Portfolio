@@ -483,6 +483,13 @@ h1 i {
   position: absolute;
   bottom: 26px;
   left: 5vw;
+  animation: cue-bob 2.2s ease-in-out infinite alternate;
+}
+
+@keyframes cue-bob {
+  to {
+    transform: translateY(6px);
+  }
 }
 
 /* marquee */
@@ -1092,4 +1099,256 @@ footer {
   h2 b {
     transform: none;
   }
+  .cc-root {
+    display: none !important;
+  }
+}
+
+/* Custom brutalist UI-matched cursor (fine mouse/pen pointers only) */
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+
+  /* Enhanced tactile hover micro-interactions */
+  #nav .lg {
+    transition: transform 0.25s cubic-bezier(0.2, 1.3, 0.3, 1), color 0.2s;
+  }
+  #nav .lg:hover {
+    transform: scale(1.07) rotate(-4deg);
+    color: var(--blue);
+  }
+
+  .st span {
+    transition: transform 0.25s cubic-bezier(0.2, 1.3, 0.3, 1), box-shadow 0.2s;
+  }
+  .st span:hover {
+    animation-play-state: paused;
+    transform: translateY(-6px) rotate(0deg) scale(1.05);
+    box-shadow: 7px 7px 0 var(--ink);
+  }
+
+  .pw .rb {
+    transition: transform 0.35s cubic-bezier(0.2, 1.3, 0.3, 1), background-color 0.25s;
+  }
+  .pw:hover .rb {
+    background: var(--pk);
+  }
+
+  .ab em {
+    display: inline-block;
+    transition: transform 0.25s cubic-bezier(0.2, 1.3, 0.3, 1), background-color 0.2s;
+  }
+  .ab em:hover {
+    transform: rotate(-1.5deg) scale(1.04);
+    background: var(--pk);
+  }
+
+  .fc div {
+    transition: transform 0.25s cubic-bezier(0.2, 1.3, 0.3, 1), box-shadow 0.2s, background-color 0.2s;
+  }
+  .fc div:hover {
+    box-shadow: 8px 8px 0 var(--ink);
+    background: #fff8e8;
+  }
+  .fc div:hover span {
+    color: var(--blue);
+  }
+
+  .ch {
+    transition: transform 0.24s cubic-bezier(0.2, 1.3, 0.3, 1), box-shadow 0.2s;
+  }
+  .ch:hover {
+    transform: translateY(-6px) rotate(-3deg) scale(1.06);
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+
+  .lrn {
+    transition: transform 0.25s cubic-bezier(0.2, 1.3, 0.3, 1), background-color 0.2s, box-shadow 0.2s;
+  }
+  .lrn:hover {
+    transform: rotate(0deg) translateY(-3px);
+    background: var(--lime);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .stk em {
+    transition: transform 0.2s cubic-bezier(0.2, 1.3, 0.3, 1), background-color 0.2s, color 0.2s;
+  }
+  .stk em:hover {
+    transform: translateY(-3px) rotate(-2deg);
+    background: var(--ink);
+    color: var(--lime);
+    border-color: var(--ink);
+  }
+
+  .vz .bar i {
+    transition: background-color 0.25s, transform 0.25s;
+  }
+  .vz:hover .bar i:nth-child(1) {
+    background: var(--or);
+    transform: scale(1.1);
+  }
+  .vz:hover .bar i:nth-child(2) {
+    background: var(--lime);
+    transform: scale(1.1);
+  }
+  .vz:hover .bar i:nth-child(3) {
+    background: var(--pk);
+    transform: scale(1.1);
+  }
+
+  .ld {
+    transition: background-color 0.25s;
+  }
+  .ld .n {
+    transition: color 0.25s, -webkit-text-stroke-color 0.25s, transform 0.3s cubic-bezier(0.2, 0.9, 0.2, 1);
+  }
+  .ld h3 {
+    transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.2, 1);
+  }
+  .ld:hover .n {
+    color: var(--lime);
+    transform: translateX(6px) rotate(-3deg);
+  }
+  .ld:nth-of-type(even):hover .n {
+    color: var(--pk);
+  }
+  .ld:hover h3 {
+    transform: translateX(6px);
+  }
+
+  .eb ul li {
+    transition: transform 0.2s ease;
+  }
+  .eb:hover ul li {
+    transform: translateX(4px);
+  }
+
+  .mail {
+    transition: color 0.2s, transform 0.25s cubic-bezier(0.2, 1.3, 0.3, 1), border-color 0.2s;
+  }
+  .mail:hover {
+    transform: translateY(-3px) rotate(-1deg);
+    border-bottom-color: var(--blue);
+  }
+}
+
+.cc-root {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cc-root {
+    display: none;
+  }
+}
+
+.cc-root.is-flip-x .cc-label {
+  left: auto;
+  right: 8px;
+}
+
+.cc-root.is-visible {
+  opacity: 1;
+}
+
+.cc-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  margin: -2px 0 0 -2px;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.cc-dot svg {
+  display: block;
+  transition: transform 0.16s cubic-bezier(0.2, 1.3, 0.3, 1);
+  filter: drop-shadow(2px 2px 0 rgba(17, 17, 17, 0.85));
+}
+
+.cc-root.is-down .cc-dot svg {
+  transform: scale(0.84) rotate(-6deg);
+}
+
+.cc-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.cc-ring-shape {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--ink);
+  border-radius: 7px;
+  background: rgba(204, 255, 59, 0.22);
+  box-shadow: 3px 3px 0 var(--or);
+  transform: translate(-50%, -50%) rotate(12deg);
+  transition:
+    width 0.22s cubic-bezier(0.2, 1.3, 0.3, 1),
+    height 0.22s cubic-bezier(0.2, 1.3, 0.3, 1),
+    border-radius 0.22s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.22s cubic-bezier(0.2, 1.3, 0.3, 1);
+}
+
+.cc-root.is-action .cc-ring-shape {
+  width: 34px;
+  height: 34px;
+  border-radius: 99px;
+  background: rgba(204, 255, 59, 0.45);
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.cc-root.is-card .cc-ring-shape {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: rgba(255, 163, 220, 0.38);
+  box-shadow: 3px 3px 0 var(--blue);
+  transform: translate(-50%, -50%) rotate(-8deg);
+}
+
+.cc-root.is-down .cc-ring-shape {
+  transform: translate(-50%, -50%) scale(0.76) rotate(0deg);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.cc-label {
+  position: absolute;
+  top: 22px;
+  left: 20px;
+  padding: 3px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--lime);
+  font-size: 10px;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 3px 3px 0 var(--or);
+  opacity: 0;
+  transform: translateY(4px) scale(0.9);
+  transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.2, 1.3, 0.3, 1);
+}
+
+.cc-root.is-label .cc-label {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }

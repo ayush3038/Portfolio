@@ -21,6 +21,7 @@ export function Contact() {
       <a
         className="mail rv"
         href="mailto:ayushsingh13042008@gmail.com"
+        data-cursor="MAIL ↗"
         data-analytics-id="contact-email-primary"
         data-ph-capture-attribute-analytics-id="contact-email-primary"
         data-ph-capture-attribute-section="contact"
@@ -34,6 +35,7 @@ export function Contact() {
           href="https://github.com/ayush3038"
           target="_blank"
           rel="noopener"
+          data-cursor="CODE ↗"
           data-analytics-id="contact-github-link"
           data-ph-capture-attribute-analytics-id="contact-github-link"
           data-ph-capture-attribute-section="contact"
@@ -46,6 +48,7 @@ export function Contact() {
           href="https://www.linkedin.com/in/ayush-singh-169a6937b"
           target="_blank"
           rel="noopener"
+          data-cursor="IN ↗"
           data-analytics-id="contact-linkedin-link"
           data-ph-capture-attribute-analytics-id="contact-linkedin-link"
           data-ph-capture-attribute-section="contact"
@@ -56,6 +59,7 @@ export function Contact() {
         <a
           className="b"
           href="mailto:ayushsingh13042008@gmail.com"
+          data-cursor="MAIL ↗"
           data-analytics-id="contact-email-button"
           data-ph-capture-attribute-analytics-id="contact-email-button"
           data-ph-capture-attribute-section="contact"

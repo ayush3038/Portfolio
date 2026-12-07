@@ -33,6 +33,7 @@ export function Navbar({ activeSectionIndex }: NavbarProps) {
       <a
         className="lg"
         href="#hero"
+        data-cursor="TOP ↑"
         data-analytics-id="nav-brand-logo"
         data-ph-capture-attribute-analytics-id="nav-brand-logo"
         data-ph-capture-attribute-section="navbar"

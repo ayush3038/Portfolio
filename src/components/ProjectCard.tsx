@@ -44,6 +44,7 @@ export function ProjectCard({
           href={url}
           target="_blank"
           rel="noopener"
+          data-cursor="LIVE ↗"
           data-analytics-id={`project-${id}-link`}
           data-ph-capture-attribute-analytics-id={`project-${id}-link`}
           data-ph-capture-attribute-section="projects"
@@ -52,7 +53,7 @@ export function ProjectCard({
           {ctaLabel}
         </a>
       </div>
-      <div className="vz" aria-hidden="true">
+      <div className="vz" aria-hidden="true" data-cursor="PREVIEW">
         <div className="bar">
           <i />
           <i />

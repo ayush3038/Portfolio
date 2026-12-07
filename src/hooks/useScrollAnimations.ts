@@ -34,6 +34,7 @@ export function useScrollAnimations(
         d: Number(el.dataset.d || 1),
         o: 0,
         visible: false,
+        hovered: false,
       }),
     );
     const marqueeMap = new Map(marqueeList.map((m) => [m.el, m]));
@@ -46,7 +47,24 @@ export function useScrollAnimations(
       },
       { rootMargin: '200px 0px' },
     );
-    marqueeList.forEach((m) => marqueeObserver.observe(m.el));
+    const marqueeHoverCleanups: Array<() => void> = [];
+    marqueeList.forEach((m) => {
+      marqueeObserver.observe(m.el);
+      if (m.el.closest('.sr')) {
+        const onEnter = () => {
+          m.hovered = true;
+        };
+        const onLeave = () => {
+          m.hovered = false;
+        };
+        m.el.addEventListener('pointerenter', onEnter);
+        m.el.addEventListener('pointerleave', onLeave);
+        marqueeHoverCleanups.push(() => {
+          m.el.removeEventListener('pointerenter', onEnter);
+          m.el.removeEventListener('pointerleave', onLeave);
+        });
+      }
+    });
 
     // 3. Cache section offsets and hero letter centers to avoid per-frame layout reads
     const sections = Array.from(document.querySelectorAll<HTMLElement>('main > section'));
@@ -168,12 +186,13 @@ export function useScrollAnimations(
         onActiveSectionChange(sec);
       }
 
-      // Animate visible marquees only
+      // Animate visible marquees only (slow down skills row smoothly when hovered)
       marqueeList.forEach((m) => {
         if (!m.tr || !m.visible) return;
         const w = Number(m.el.dataset.w) || 1;
         if (!reducedMotion) {
-          m.o += m.d * (0.8 + Math.abs(v) * 0.3);
+          const speedScale = m.hovered ? 0.12 : 1;
+          m.o += m.d * (0.8 + Math.abs(v) * 0.3) * speedScale;
         }
         const x = -(((m.o % w) + w) % w);
         m.tr.style.transform = `translate3d(${x}px,0,0)`;
@@ -251,6 +270,7 @@ export function useScrollAnimations(
       window.cancelAnimationFrame(rafId);
       revealObserver.disconnect();
       marqueeObserver.disconnect();
+      marqueeHoverCleanups.forEach((fn) => fn());
       resizeObserver.disconnect();
       window.removeEventListener('pointermove', handlePointerMove);
       reducedMotionQuery.removeEventListener('change', handleReducedMotionChange);
